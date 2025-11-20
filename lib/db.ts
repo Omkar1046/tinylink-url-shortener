@@ -2,7 +2,14 @@
 // lib/db.ts
 import { Pool } from 'pg';
 
-const connectionString = process.env.DATABASE_URL || 'postgresql://apple@127.0.0.1:5432/tinylink';
+if (!process.env.DATABASE_URL) {
+  throw new Error("DATABASE_URL is missing — configure it in Vercel and .env");
+}
+
+const connectionString = process.env.DATABASE_URL;
+
+
+// const connectionString = process.env.DATABASE_URL || 'postgresql://apple@127.0.0.1:5432/tinylink';
 
 export const pool = new Pool({
   connectionString,
